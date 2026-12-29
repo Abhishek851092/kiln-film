@@ -17,7 +17,7 @@ This repo is a curated copy of the working project. It holds the source code, bu
 | `valley/` | The river valley story film (60 s version). `make60.py` builds `src/vfilm60.js`; voice and mix scripts; small voice takes. |
 | `storm/` | 30 s storm scene in the kitchen set. `build.py` writes `src/storm.js` from `src/kitchen.js` + `storm/shots.js`. |
 | `night/` | 30 s night sound film. `build.py` writes `src/night.js` and `src/night_vfx.js`; voice, sfx, score and mix scripts. |
-| `mend/` | The "mend" scene in the kitchen set. `build.py` writes `src/mend.js` from `src/kitchen.js` + `mend/head.js`. |
+| `mend/` | The "mend" scene in the kitchen set. `build.py` writes `src/mend.js` from `src/kitchen.js` + `mend/head.js`, `mend/bowl.js`, `mend/acts.js`. |
 | `kit/` | Look development: earlier versions of modules (`*_before_storm.js`, `*_v9.js`, `kitchen_m3.js`, ...), face mood and mouth sheets, test frames. |
 | `thumb/` | Thumbnail layers and options (`opt.json`), and `sheet.py`, which cuts the character sheets. |
 | `timer/` | Live countdown page for long renders (`server.mjs`, `index.html`). |

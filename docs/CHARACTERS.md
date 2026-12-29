@@ -66,7 +66,7 @@ A height line-up of the new cast is the third panel of `hook/KILN_New_Characters
 **Look.**
 - Porcelain clay skin `#fff0de`, hands `#cfb29a`, gold cracks.
 - Amber eyes: iris `#6a2604` / `#e2820e` / `#ffe88a`, brows `#1d3a7a`.
-- Blue hair. The code still has the old drip-glaze shell (`#1d4a9e` in the handoff) but it is hidden by `strandHair`, which adds grooved locks and the three swept tufts that make his silhouette.
+- Blue hair. The code still has the old drip-glaze shell (`#1d4a9e` in `src/v_cast.js` and the handoff) but it is hidden by `strandHair`, which adds grooved locks and the three swept tufts that make his silhouette.
 - Clothes (from `outfits` in `src/outfit.js`): cream shirt with rolled sleeves and light wool trim, blue embroidered waistcoat (`#2f64b4` base, gold piping and flame emblems), orange zigzag scarf (`#e8952a` in `v_cast.js`), leather chest strap and pouch, plaid trousers `#5a4636`, boots `#6b3d25`.
 - Simple ink-line mouth.
 

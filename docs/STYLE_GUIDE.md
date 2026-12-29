@@ -21,12 +21,14 @@ Measure every new still and contact sheet against these targets. The numbers use
 |---|---|
 | Mean brightness | 88 - 141 |
 | Contrast (standard deviation of brightness) | 48 - 68 |
-| Darkest (2nd percentile) | 16 - 49 |
-| Brightest (98th percentile) | 215 - 238 |
+| Darkest | 16 - 49 |
+| Brightest | 215 - 238 |
 | Saturation | 39 - 49 % |
 
+The repo does not say which percentiles define "darkest" and "brightest" in these targets.
+
 Tools:
-- `kmeas.py <name>` prints mean, std, the 2/50/98 percentiles and saturation for every `kit/t/<name>_*.jpg`. These are the same measures as the table above.
+- `kmeas.py <name>` prints mean, std, the 2/50/98 percentiles and saturation for every `kit/t/<name>_*.jpg`. These are the closest measures in the repo to the table above (2nd percentile for darkest, 98th for brightest is an assumption).
 - `hook/lum.py <sheet> <labels> <columns>` prints mean, p25 and p5 brightness for each tile of a contact sheet in `hook/t/`.
 - `ksheet.sh` makes a kitchen preview sheet. **Warning:** its first line `cd`s into the original working folder (`kiln_film`), not this repo. Change that line before you use it here.
 
@@ -88,7 +90,7 @@ The light presets are in `src/hook.js`. They all call `light(c, o)` from `src/hl
 
 | Setup | Code | Sun | Fill (sky / ground) | Used in hook shots |
 |---|---|---|---|---|
-| **Day** (snowy village, flight) | `DAY(c,o)` | `#ffe2b0`, k 2.35, from upper left front `[-.55,.62,.56]` | h 2.15, `#a9b4e0` / `#c8b8d0` | boots ... tam (everything in the square) |
+| **Day** (snowy village, flight) | `DAY(c,o)` | `#ffe2b0`, k 2.35, from upper left front `[-.55,.62,.56]` | h 2.15, `#a9b4e0` / `#c8b8d0` | boots ... tam (everything in the square); the flight shots cloud, mount, sand, roof call `DAY` with their own values inside `fly()` |
 | **Hot palace fire** (Queen's court, first half) | `HOT(c,o)` | `#ffc890`, k 2.1, from the right `[.55,.62,.62]` | h 1.75, `#b088b8` / `#e07a50` | slide, who, child, laugh, print |
 | **Cold** (court after the fire dies, Nobody) | `COLD(c,o)` | `#9cb8ff`, k 1.45, `[-.60,.60,.35]` | h 1.05, `#5f70c8` / `#3a3270` | out, alive, name, nobodyknows, call, eyes, shoes, ask, finger |
 | **Fire flare inside cold** | `light([.8,1.4,-2.6],{...})` in shot `call` | `#ffc9a0`, flickers with the flame | `#7058b8` / `#c04a30` | call (only while the Queen's flames burn) |
@@ -98,7 +100,7 @@ The light presets are in `src/hook.js`. They all call `light(c, o)` from `src/hl
 Rules:
 - **Hard sun on faces.** The key light is always a directional sun with crisp shadows. Do not use soft studio light.
 - The fill is a coloured hemisphere light (lilac or blue). It is never neutral grey. Together with the purple paint shadows, this gives the painted colour.
-- Cold shots keep exposure high (`exp` 1.42 - 1.5) so subjects stay readable.
+- Cold shots keep exposure high (`exp` 1.42 - 1.5; `out` ramps from 1.2 to 1.42 as the fire dies) so subjects stay readable.
 - **The Queen's palace lighting is approved. Do not change it.** This covers the `HOT` and `COLD` presets, the `Court()` set in `src/hset.js` (round ember window, dais, throne) and `Gate()` in `src/hsky.js` (gate, banners, ash guards, braziers).
 
 ### Night blue ("time stop")
@@ -122,7 +124,7 @@ What stops:
 
 ### Nobody's darkness
 
-The shots `shoes`, `ask` and `finger` add `S.fog=DARK`. `DARK` is `new T.Fog('#07061a', ...)` with near 2.4 and far 6.2, on top of `COLD`. It is only used for Nobody's reveal. With `exp` 1.46 - 1.5 the frame still reads blue, not black (see the bottom row of `hook/t/u8.jpg`).
+The shots `shoes`, `ask` and `finger` add `S.fog=DARK`. `DARK` is `new T.Fog('#07061a', ...)`, on top of `COLD`. Each shot sets its own near / far: `shoes` 2.4 / 6.2, `ask` 2.2 / 4.3, `finger` 1.9 / 3.5. It is only used for Nobody's reveal. With `exp` 1.46 - 1.5 the frame still reads blue, not black (see the bottom row of `hook/t/u8.jpg`).
 
 ### Clean air
 
@@ -254,7 +256,7 @@ Rules:
 
 Faces are 2D canvases painted live onto the 3D head by `Face` in `src/v_human.js` (`Face.draw(f)`). Close-ups need sharp faces:
 - The face canvas is 1536 px by default.
-- `pre()` in `src/hook.js` raises Kiln's face to 3584 px in close-up shots (`faceN(K, ...)`).
+- `pre()` in `src/hook.js` raises Kiln's face to 3584 px only in the `wake` close-up (`faceN(K, ...)`; the code also names `glint`, which is not a current hook shot). All other shots use 1536 px.
 - Skin faces skip `wcSurf`, so painted grain never blurs the eyes.
 
 ### Eyes (the approved "win" style)
@@ -352,9 +354,9 @@ Rules:
 ## 9. Clothes and cloth
 
 Files:
-- `src/hcloth.js`: the hook version, uses `hpaint.js`
+- `src/hcloth.js`: cloth helpers for the new hook cast, uses `hpaint.js`. Imported by `src/hcast.js` and `src/nobody2.js`.
 - `src/outfit.js`: the kitchen version, uses `painted.js`
-- `outfits(...)` dresses Kiln, Cinder and Tam. `src/hook.js` calls `outfits(K,CX,Tm,flat)`.
+- `outfits(...)` (in both files) dresses Kiln, Cinder and Tam. `src/hook.js` and `src/hook4.js` import it from `src/outfit.js` and call `outfits(K,CX,Tm,flat)`.
 
 | Helper | What it draws |
 |---|---|
@@ -402,7 +404,7 @@ Approximate full-frame focal lengths (my conversion, 24 mm frame height):
 | 15 | about 90 mm | long-lens compression |
 
 Rules:
-- **Hand-held feel:** pass `{sh: hand(t, k)}`. `hand()` adds a small noise drift (about .004 x k). Use `k` .25 to .6. About 30 shots in the hook use it.
+- **Hand-held feel:** pass `{sh: hand(t, k)}`. `hand()` adds a small noise drift (about .004 x k). Use `k` .25 to .6. 27 of the 40 hook shots use it.
 - **Slow push-ins** on faces. They narrow the field of view and pull focus at the same time (`lerp(fov...)`, `foc` easing).
 - **Shallow depth of field** for faces (`ap` 1.1 - 2.4). Deep focus for wides (`ap` .3 - .7). Set `foc` to the real distance to the eyes. Some shots compute it from the head position (`dd` in `wake`).
 - Moves use the eases in `EASE` (`src/v_human.js`). Do not use linear moves.

@@ -51,7 +51,7 @@ V4 rules (from the owner):
 | `hook/audio3/final_check.txt` | last measured result of the V3 phone file |
 | `hook/audio4/` | all V4 voice work (section 5) |
 | `hook/tl.json` | hook timeline: shot start times `T`, line start times `at`, laugh peak `lq` |
-| `hook/a/lip.json` | V3 mouth data (used by `src/hook.js`) |
+| `hook/a/lip.json` | V2 mouth data, reused unchanged by V3 (used by `src/hook.js`) |
 | `hook/audio4/lip.json`, `hook/audio4/tl4.json` | V4 mouth data and V4 timeline (used by `src/hook4.js`) |
 | `src/faceact.js` | mouth shapes, `vis()`, `drawMouth()`, moods, eyes |
 
@@ -286,7 +286,7 @@ For every line id in `W`:
 3. Rank takes: words correct first (for word lines, Whisper must hear exactly the expected words; for non-word sounds, no words should be heard), then "fits in the shot window", then take number.
 4. Trim only the silence around the chosen take (40 ms kept before, 120 ms after). Nothing else is changed.
 5. Place it: at the usual start if it fits, else as early as needed so it ends at the latest end.
-6. Laugh `ql` only: it is cut dead at 66.11 s (8 ms fade), the moment the Queen sees the hand.
+6. Laugh `ql` only: it is placed to end at 66.11 s (but not before its earliest start, 60.60 s) and cut dead at 66.11 s (8 ms fade), the moment the Queen sees the hand.
 7. Write the clip to `hook/audio4/v/<id>.wav`.
 
 Mouth cues for word lines:
@@ -406,12 +406,12 @@ The phoneme groups are the `SH` map in `lipcues.py` (same map as `night/lines.py
 
 - If open (`vo`) is under 0.05: draws one thin ink line, curved by smile (`vs`). This is the simple ink-line mouth the owner asked for.
 - Otherwise: a dark filled mouth shape, then tongue (`vg`) and teeth (`vt`) inside it, then the ink outline.
-- `src/hcloth.js` and `src/outfit.js` call it when a face has `mouth: 'vis'`.
+- `Face` in `src/v_human.js` calls it when a face has `mouth: 'vis'`. `src/hcloth.js` and `src/outfit.js` also call it for Tam's mouth (`tamMouth`).
 
 ### 6.4 Helpers in the render entry (`src/hook4.js`)
 
 `src/hook4.js` imports `../hook/audio4/lip.json` as `LIP` and `../hook/audio4/tl4.json` as the
-timeline. (`src/hook.js` is the V3 version and reads `hook/a/lip.json` and `hook/tl.json`.)
+timeline. (`src/hook.js` is the V2/V3 version and reads `hook/a/lip.json` and `hook/tl.json`.)
 
 | Helper | What it does |
 |---|---|
@@ -422,7 +422,7 @@ timeline. (`src/hook.js` is the V3 version and reads `hook/a/lip.json` and `hook
 `talk` values used in `src/hook4.js`: k1 -0.55, k2 -0.6, r1 -0.6, r2 -0.7, p1 -0.4, p2 -0.3,
 q1 -0.6, q2 -0.6, q3 -0.6, q4 -1.2, q5 -0.1.
 
-`src/kitchen.js` and `src/mend.js` have their own small copies of the same helpers.
+`src/mend.js` has its own copies of `TF`, `nod` and `EV` (plus a simpler `sp(id, t)` lookup). `src/kitchen.js` has only `sp(id, t)`.
 
 ---
 
@@ -465,11 +465,12 @@ Steps from `docs/notes/NEXT_SESSION_PROMPT.md`, with the files that exist here:
    `python -I hook/audio4/mix4.py`
 4. Bundle the render entry:
    `npx esbuild src/hook4.js --bundle --outfile=out/hook4.bundle.js --log-level=error --loader:.json=json`
-   Then re-render only the talking shots (26.6-38.5 s and 55.5-93.8 s) into `hook/film4/` with
-   `ENT=hook4 node hook/rd.mjs hook/film4 1 1 0 1 <from> <to>` (frame numbers; it skips frames that exist).
+   Then re-render only the talking shots (26.6-38.5 s and 55.5-93.8 s) into `hook/film4/`. First delete
+   those frames from `hook/film4/`, because `rd.mjs` skips frames that already exist. Then run
+   `ENT=hook4 node hook/rd.mjs hook/film4 1 1 0 1 <from> <to>` (frame numbers).
 5. Encode like `hook/final2.sh`, but with `hook/audio4/mix/master.wav`.
 6. Check: Whisper every line, look at mouth frames at cue times, loudness, and make sure no old V3 voice is left.
 
 Python packages used by the sound scripts: numpy, scipy, soundfile, pyworld, faster-whisper,
-kokoro (phonemizer only in V4), google-genai, and pedalboard (V3 fitting only). ffmpeg must be on
+kokoro (phonemizer only in V4), google-genai, and pedalboard (V2 and V3 fitting only, not V4). ffmpeg must be on
 the PATH.

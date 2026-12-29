@@ -58,16 +58,16 @@ Key idea: **every frame is a pure function of time.** Any frame can be rendered 
 
 The only outside imports in `src/` are `three` and three's own example modules (`UnrealBloomPass`, `Pass`, `BufferGeometryUtils`).
 
-### 2.3 Chrome launch settings (same in all render scripts)
+### 2.3 Chrome launch settings (frame renderers and most still scripts)
 
-- `headless: 'new'`, `protocolTimeout: 240000`
-- flags: `--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist --allow-file-access-from-files`
+- `headless: 'new'`, `protocolTimeout: 240000` (a few still and debug scripts use a shorter timeout or none, for example `pwall.mjs`, `mend/still.mjs`, `comp.mjs`, `shots.mjs`)
+- flags: `--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist --allow-file-access-from-files` (`comp.mjs` and `pwall.mjs` do not pass the ANGLE / GPU flags)
 - frame renderers (`render.mjs`, `vrender.mjs`, `hook/rd.mjs`, `storm/rd.mjs`, `night/rd.mjs`) also add `--disable-background-timer-throttling`
 - the page is opened as a local file: `file:///<repo>/out/<entry>.html?q=<q>&n=<n>`
 
 ### 2.4 Python packages (from the imports in the scripts)
 
-numpy, scipy, soundfile, Pillow (PIL), pyworld, pedalboard, librosa, faster-whisper (model `small.en`), torch, kokoro, chatterbox (`chatterbox.tts`, `chatterbox.tts_turbo`), google-genai (`from google import genai`, V4 voices only).
+numpy, scipy, soundfile, Pillow (PIL), pyworld, pedalboard, librosa, faster-whisper (model `small.en` in most scripts; a few use `base.en` or `large-v3-turbo`), torch, kokoro, chatterbox (`chatterbox.tts`, `chatterbox.tts_turbo`), google-genai (`from google import genai`, V4 voices only).
 
 Not every script needs all of these. The picture side needs none of them except Pillow for sheets.
 
@@ -76,13 +76,13 @@ Not every script needs all of these. The picture side needs none of them except 
 1. **Hard-coded `cd` to the original working project.** These scripts start with `cd /c/Users/<owner>/Videos/Captures/kiln_film`, so they act on the *working* project, not on this repo:
    `sheet.sh`, `ksheet.sh`, `vsheet.sh`, `vreview.sh`, `v60sheet.sh`, `v60review.sh`, `hook/st.sh`, `hook/audio4/preview.sh`, `storm/finish.sh`, `storm/finish2.sh`, `storm/finish3.sh`, `storm/prev.sh`, `night/finish.sh`, `night/prev.sh`, `night/redo.sh`, `valley/finish60.sh`, `valley/dbg.sh`.
    Remove or change that `cd` line before use. Several `finish*.sh` scripts also write the MP4 to a fixed path outside the repo.
-2. **Sound library path.** `audio/mix.py`, `hook/sampsnd.py`, `night/sfx.py`, `storm/mix3.py`, `storm/mix30.py`, `valley/mix.py`, `valley/mix60.py` read a free SFX library from a fixed path under the owner's `.claude/skills/vox-doc-sound/sfx/` folder. That library is not in this repo.
+2. **Sound library path.** `audio/mix.py`, `hook/sampsnd.py`, `night/sfx.py`, `storm/mix3.py`, `storm/mix30.py`, `valley/mix.py`, `valley/mix60.py` (and `pack.py`, which packs it) read a free SFX library from a fixed path under the owner's `.claude/skills/vox-doc-sound/sfx/` folder. That library is not in this repo.
 3. **Folders the scripts expect but do not create:**
    - `stills/` (written by `stills.mjs`)
    - `valley/stills/` (written by `vst.mjs`, which `hook/st.sh`, `ksheet.sh`, `kexp.sh`, `storm/st.sh`, `night/st.sh` all use)
    - `kit/t/` (read by `kmeas.py`, `kside.py`)
    Make them once: `mkdir -p stills valley/stills kit/t`.
-4. **Not in the repo:** `node_modules/`, all rendered frame folders (`hook/film2`, `hook/film4`, `frames/`, `storm/film*`, `night/film`, `valley/film60`), the trailer sound folder `tr/`, the local voice engines (`voicebox/`), the generated master WAVs and the large `.npy` music stems. Scripts that read `tr/` (`valley/voice.py`, `hook/refs.py`, `pack.py`, `scriptcheck.py`, and through `valley/voice.py` also `lipsync.py`, `storm/lines.py`, `night/lines.py`, `mend/lines.py`) will not run from this repo alone.
+4. **Not in the repo:** `node_modules/`, all rendered frame folders (`hook/film2`, `hook/film4`, `frames/`, `storm/film*`, `night/film`, `valley/film60`), the trailer sound folder `tr/`, the local voice engines (`voicebox/`), the generated master WAVs and the large `.npy` music stems. Scripts that read `tr/` will not run from this repo alone: `valley/voice.py`, `hook/refs.py`, `pack.py`, `scriptcheck.py`, `enc.sh` (`tr/master.wav`), the mixes `night/mix.py`, `storm/mix3.py`, `storm/mix30.py`, `valley/mix.py`, `valley/mix60.py` (room echo `tr/ir.npy`), and through `valley/voice.py` also `lipsync.py`, `storm/lines.py`, `night/lines.py`, `mend/lines.py`.
 5. **Bundles are not in the repo.** `out/*.html` files are tiny loaders (`<script src="<entry>.bundle.js">`). Build the bundle before rendering (section 5). `stills.mjs` and `vst.mjs` build it for you; the frame renderers do not.
 
 ---
@@ -227,7 +227,7 @@ Rules built into these scripts: free tier only (10 requests per day), key only f
 
 1. `python hook/audio4/check.py` - free checks: key accepted, model and voices exist.
 2. `python hook/audio4/design.py` - designed voices for Prince, Queen, Nobody -> `designed_voices.json`, previews in `designed/`.
-3. `python hook/audio4/hook_lines.py cast` - Kiln casting in four library voices. The pick is stored in `cast.json`.
+3. `python hook/audio4/hook_lines.py cast` - Kiln casting in four library voices. The pick is stored in `cast.json` by hand (no script writes it; `hook_lines.py` reads it).
 4. `python hook/audio4/hook_lines.py lines` - all hook lines, two takes each, into `hook/audio4/hook_takes/<id>_<n>.wav`. Resumable.
 5. `python -I hook/audio4/lipcues.py` - picks one take per line (Whisper words), places it in its shot window, builds mouth cues from Whisper word times + Kokoro phonemes, writes `hook/audio4/v/<id>.wav`, `lip.json`, `pick4.json`, `pick4_report.json`, and `tl4.json` (`tl.json` plus new line times, `lq` and `q4on`).
 6. `python -I hook/audio4/mix4.py` - the mix (section 9).
@@ -304,7 +304,7 @@ Speed: the trailer handoff notes about 1 second per frame per worker on the buil
 
 ### 7.1 Live countdown
 
-`timer/server.mjs` serves a live countdown at `http://localhost:4317`. It counts `.jpg` files in the folder named in `timer/job.json` (`title`, `step`, `dir`, `total`, `after`, `done`). The `job.json` in the repo is from another job; edit it first. `server60.mjs` + `job60.json` are a second copy.
+`timer/server.mjs` serves a live countdown at `http://localhost:4317`. It counts `.jpg` files in the folder named in `timer/job.json` (`title`, `step`, `dir`, `total`, `after`, `done`). The `job.json` in the repo is from another job; edit it first. `server60.mjs` + `job60.json` are a second copy on port 4318.
 
 ---
 
@@ -316,7 +316,7 @@ Speed: the trailer handoff notes about 1 second per frame per worker on the buil
 | `hook/st.sh` | `bash hook/st.sh <entry> <name> <seconds,...> [q] [width] [cols]` - converts seconds to frames, calls `vst.mjs`, tiles a contact sheet. **Has a hard `cd`** (section 2.5). | `hook/t/<name>.jpg` |
 | `hook/lum.py` | `python hook/lum.py <sheet name> <labels,...> <cols>` - mean, 25th and 5th percentile brightness of each tile | printout |
 | `kmeas.py` | `python kmeas.py <name>` - mean, std, 2nd/50th/98th percentile brightness and saturation % of `kit/t/<name>_*.jpg` | printout |
-| `hook/sheet.py`, `hook/nsheet.py` | character sheets from tiles in `hook/t/_sh/` and `hook/t/_n5/` | `hook/KILN_New_Characters_1.jpg`, `_2.jpg`, `hook/KILN_Nobody_New_Design.jpg` |
+| `hook/sheet.py`, `hook/nsheet.py` | character sheets from tiles in `hook/t/_sh/` and `hook/t/_n5/` (tile folders made by `hook/st.sh`; not in the repo) | `hook/KILN_New_Characters_1.jpg`, `_2.jpg`, `hook/KILN_Nobody_New_Design.jpg` |
 | `hook/chkfilm.py` | reads all 2960 frames of `hook/film2`: one-frame glitches, frozen frames, black runs, big jumps not at planned cuts, mean brightness per 5 s | printout |
 | `hook/chk.py` | are the loud hits in `hook/a/master.wav` on the picture times? | printout |
 | `hook/audio3/check3.py` | full check of an encoded sound file: Whisper per line, loudness | printout (`final_check.txt` is the last result) |
@@ -334,7 +334,7 @@ node vst.mjs hook test 150,900,1800 .5 0
 
 ## 9. Sound mix
 
-All mixes run at 48 kHz, build stems, duck music and air under the voice, limit through ffmpeg `alimiter` at 192 kHz, and measure loudness with `ebur128`.
+All three mixes run at 48 kHz, duck music and air under the voice (V3 and V4 also build 8 stems; V2 does not), limit through ffmpeg `alimiter` at 192 kHz, and measure loudness with `ebur128`.
 
 | Version | Command | Inputs | Output |
 |---|---|---|---|
@@ -425,11 +425,11 @@ Notes:
 | `srt.py` | Wrote English captions for the first film to a fixed path. |
 | `lipsync.py` | Kitchen lines: Kokoro phoneme times -> nine mouth shapes -> `kit/a/lip.json`. Needs `tr/`. |
 | `lipfit.py` | Squeezes the last word's mouth shapes so the mouth closes when the voice stops. `python lipfit.py [dir]`. |
-| `kmeas.py` | Look measures of a sheet's tiles (section 8). |
+| `kmeas.py` | Look measures of each still `kit/t/<name>_*.jpg` (section 8). |
 | `kside.py` | Side-by-side of reference frames and KILN frames. Needs `kit/ref/`, which is not in the repo. |
 | `scriptcheck.py` | Speech time per scene of the full-film script, from measured speaking rates. Needs `tr/` and a script one folder up. |
 | `fixscript.py` | One-off edits to the full-film script. History. |
-| `fix2.py` ... `fix7.py`, `scratch_fix.py` | One-off code patches to `src/acts.js`, `src/film.js`, `src/cast.js`. History. Do not run. |
+| `fix2.py` ... `fix7.py`, `scratch_fix.py` | One-off code patches to trailer files (`src/acts.js`, `src/film.js`, `src/cast.js`, `src/cast2.js`, `src/human.js`, `src/world2.js`) and, in `fix5.py` / `fix6.py`, to scripts in `tr/`. History. Do not run. |
 | `ghs.py` | Searches GitHub repos (network). Research helper, not part of the pipeline. |
 | `shots.json` | Trailer shot list made by `shots.mjs`. |
 
