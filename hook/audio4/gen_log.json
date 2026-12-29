@@ -1,0 +1,27 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "api": "v1beta",
+ "when": "2026-12-29 21:21",
+ "takes": [
+  {
+   "id": "kiln_A",
+   "who": "Kiln",
+   "voice": "Puck",
+   "text": "<breath> No. <short pause> You kneel.",
+   "style": "quiet confidence, low and steady, restrained power held back, calm certainty, no shouting",
+   "ok": true,
+   "bytes": 111440,
+   "seconds": 6.1
+  },
+  {
+   "id": "kiln_B",
+   "who": "Kiln",
+   "voice": "Puck",
+   "text": "No. <long pause> You kneel.",
+   "style": "barely above a whisper, cold and immovable, every word weighted, a faint tremble of anger kept under control",
+   "ok": true,
+   "bytes": 171440,
+   "seconds": 5.5
+  }
+ ]
+}

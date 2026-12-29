@@ -1,0 +1,4 @@
+import p from 'puppeteer-core';const b=await p.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',protocolTimeout:240000,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--allow-file-access-from-files']});
+for(const n of['1','1.67','2.67']){const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));g.on('console',m=>{if(['error','warn'].includes(m.type()))console.log(n,m.text().slice(0,200))});await g.goto('file:///'+process.cwd().replaceAll('\\','/')+'/out/vfinal.html?q=.25&n='+n);await g.waitForFunction('window.ready',{timeout:100000});
+const o=[];for(const f of[906,908,909,910,911,912,920,930,950,980,890,1100,1140,1166,1170])o.push(f+':'+await g.evaluate(f=>{frame(f);return document.querySelector('canvas').toDataURL('image/jpeg',.8).length/1000|0},f));console.log(n,o.join(' '));await g.close()}
+await b.close()

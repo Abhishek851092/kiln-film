@@ -1,0 +1,29 @@
+{
+ "prince": {
+  "id": "voice_6630xexsjqkc",
+  "description": "An arrogant young royal of about nineteen with a polished, light British accent and a clear, bright tenor voice that sounds proud and entitled.",
+  "gender": "male",
+  "pitch": "medium",
+  "language_code": "en-GB",
+  "expire_time": "2027-12-29 15:48:51.466102+00:00",
+  "usage": "cached_tokens_by_modality=None grounding_tool_count=None initial_input_tokens=339 input_tokens_by_modality=[ModalityTokens(modality='text', tokens=189)] output_tokens_by_modality=[ModalityTokens(modality='audio', tokens=1468)] tool_use_tokens_by_modality=None total_cached_tokens=0 total_input_tokens=339 total_output_tokens=1468 total_thought_tokens=430 total_tokens=1807 total_tool_use_tokens=0"
+ },
+ "queen": {
+  "id": "voice_lcnwm421gwuq",
+  "description": "A mature woman in her fifties with a deep, rich, velvety low voice and an elegant British accent, controlled, intelligent and quietly intimidating.",
+  "gender": "female",
+  "pitch": "low",
+  "language_code": "en-GB",
+  "expire_time": "2027-12-29 15:49:27.961152+00:00",
+  "usage": "cached_tokens_by_modality=None grounding_tool_count=None initial_input_tokens=310 input_tokens_by_modality=[ModalityTokens(modality='text', tokens=160)] output_tokens_by_modality=[ModalityTokens(modality='audio', tokens=1407)] tool_use_tokens_by_modality=None total_cached_tokens=0 total_input_tokens=310 total_output_tokens=1407 total_thought_tokens=161 total_tokens=1717 total_tool_use_tokens=0"
+ },
+ "nobody": {
+  "id": "voice_zfffefk1moyt",
+  "description": "An ancient, hollow and airy voice that sounds like many stolen voices whispering together, dry and breathy, with no warmth at all.",
+  "gender": "neutral",
+  "pitch": "low",
+  "language_code": "en-GB",
+  "expire_time": "2027-12-29 15:50:01.787897+00:00",
+  "usage": "cached_tokens_by_modality=None grounding_tool_count=None initial_input_tokens=370 input_tokens_by_modality=[ModalityTokens(modality='text', tokens=220)] output_tokens_by_modality=[ModalityTokens(modality='audio', tokens=1125)] tool_use_tokens_by_modality=None total_cached_tokens=0 total_input_tokens=370 total_output_tokens=1125 total_thought_tokens=267 total_tokens=1495 total_tool_use_tokens=0"
+ }
+}

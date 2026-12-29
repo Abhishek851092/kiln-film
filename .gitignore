@@ -1,0 +1,13 @@
+# re-creatable or private things that must never be committed
+node_modules/
+**/film/
+**/film2/
+**/film4/
+**/frames/
+**/prof*/
+*.log
+__pycache__/
+*.pyc
+out/*.bundle.js
+.env
+*.key

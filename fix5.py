@@ -1,0 +1,8 @@
+exec(open('fix2.py',encoding='utf8').read().split("# hands on knees")[0])
+R("m.material.opacity=a};\nconst txt","m.material.opacity=a*UA};\nlet UA=1;const txt")
+sub('cta',("s=scr;","s=scr;UA=f;") if "s=scr;" in s[s.index(",'cta',"):] else ("_=0;","_=0;UA=f;"))
+sub('sleep',("pl2.position.set(.3,-58.4,1.2);pl2.intensity=.5*w;","pl2.color.set('#ffc890');pl2.position.set(.55,-58.3,1.5);pl2.intensity=.55+.35*w;"))
+open(p,'w',encoding='utf8').write(s)
+p='tr/lines.py';s=open(p,encoding='utf8').read()
+R("never meant to wake.","never meant to wake up.")
+open(p,'w',encoding='utf8').write(s)

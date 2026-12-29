@@ -1,0 +1,101 @@
+{
+ "kiln_A": {
+  "seconds": 2.16,
+  "sample_rate": 24000,
+  "peak_db": -9.0,
+  "f0_median": 92,
+  "f0_p10_p90": [
+   85,
+   104
+  ],
+  "heard": "Now, you kneel."
+ },
+ "kiln_B": {
+  "seconds": 3.41,
+  "sample_rate": 24000,
+  "peak_db": -11.1,
+  "f0_median": 93,
+  "f0_p10_p90": [
+   69,
+   195
+  ],
+  "heard": "No, you kneel."
+ },
+ "prince_A": {
+  "seconds": 3.38,
+  "sample_rate": 24000,
+  "peak_db": -0.6,
+  "f0_median": 217,
+  "f0_p10_p90": [
+   82,
+   327
+  ],
+  "heard": "How dare you! Do you know who I am?"
+ },
+ "prince_B": {
+  "seconds": 5.39,
+  "sample_rate": 24000,
+  "peak_db": -1.4,
+  "f0_median": 101,
+  "f0_p10_p90": [
+   72,
+   169
+  ],
+  "heard": "How dare you, do you know who I am?"
+ },
+ "queen_A": {
+  "seconds": 3.01,
+  "sample_rate": 24000,
+  "peak_db": -5.7,
+  "f0_median": 149,
+  "f0_p10_p90": [
+   73,
+   217
+  ],
+  "heard": "It's still alive."
+ },
+ "queen_B": {
+  "seconds": 2.65,
+  "sample_rate": 24000,
+  "peak_db": -0.9,
+  "f0_median": 138,
+  "f0_p10_p90": [
+   72,
+   536
+  ],
+  "heard": "It's still alive."
+ },
+ "prince_preview": {
+  "seconds": 58.72,
+  "sample_rate": 24000,
+  "peak_db": -0.0,
+  "f0_median": 109,
+  "f0_p10_p90": [
+   73,
+   189
+  ],
+  "heard": "Well, it is... sizable, I suppose, but considering the effort put in, it's a little... disappointing, isn't it? The architecture, I find it rather bland. Those columns, for instance, are simply plain, not the slightest sign of finesse. I fear the facade was intended for something grand, but it's qui"
+ },
+ "queen_preview": {
+  "seconds": 56.28,
+  "sample_rate": 24000,
+  "peak_db": -0.0,
+  "f0_median": 148,
+  "f0_p10_p90": [
+   78,
+   218
+  ],
+  "heard": "Yes, the logistics present themselves as the single most significant challenge in this particular iteration. The unforgiving nature of the terrain and the critical finicky nature of the instrumentation means that every single detail, every contingency, must be planned to with a degree of accuracy I "
+ },
+ "nobody_preview": {
+  "seconds": 45.0,
+  "sample_rate": 24000,
+  "peak_db": -1.3,
+  "f0_median": 163,
+  "f0_p10_p90": [
+   136,
+   207
+  ],
+  "heard": "But have we once were, I terribly remember, And now look, only hushed stone, quiet beyond belief, For us the silence of the city is sweet, lies asleep beneath our eyes. All of it happened under us, and now it sleeps. A drift, a twilight dream and we remain older than the sleep itself."
+ }
+}

@@ -1,0 +1,11 @@
+import {T,V,Post,rng} from './base.js';import {Kiln,Tam,Duke,Villager} from './cast.js';import {P} from './human.js';
+const W=1280,H=720,r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setSize(W,H,false);document.body.appendChild(r.domElement);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.toneMapping=T.NoToneMapping;r.outputColorSpace=T.LinearSRGBColorSpace;
+const S=new T.Scene();S.background=new T.Color('#7ab0d8');const d=new T.DirectionalLight('#fff0d0',3.0);d.position.set(4,6,5);d.castShadow=true;d.shadow.mapSize.set(4096,4096);Object.assign(d.shadow.camera,{left:-3,right:3,top:3,bottom:-3});d.shadow.normalBias=.012;S.add(d,new T.HemisphereLight('#b0c4ff','#d09070',1.6));
+const g=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshLambertMaterial({color:'#c8a878'}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;S.add(g);
+const k=Kiln(S),t=Tam(S),u=Duke(S);const stand=P(),kneel=P({hip:[0,-.24,0],hr:[.5,0,0],ch:[.3,0,0],fR:[-.1,0,-.3,0,.9],fL:[.1,0,.22,0,0]});const v=[0,1,2,3,4,5].map(i=>Villager(S,i,[stand,kneel]));
+const post=new Post(r,W,H),cam=new T.PerspectiveCamera(30,W/H,.1,100);
+const pose=(x,o={})=>()=>P({pos:[x,0,0],...o});
+window.shot=i=>{k.apply(pose(-.95,i==5?{hL:[1,0,1,0],hR:[0,.6,.1,0],aL:[1.3,.1,0,1.0],aR:[1.4,.2,.2,1.1]}:{aR:[.5,.3,.2,1.2]}),1,{windK:1});t.apply(pose(0,{face:{mouth:'smile'},aL:[1.2,.2,0,.9],hL:[.9,0,.8,0]}),1);u.apply(pose(.95,{face:{mouth:'smirk',lid:.25,gx:-.5},aR:[.9,.3,.6,1.6],hR:[.5,.2,.4,.9]}),1);
+v.forEach((q,j)=>{q.position.set(-1.7+j*.68,0,-1.6);q.morph(0,1,j%2)});
+const C=[[[0,1.0,5.6],[0,.75,0],26],[[-.95,1.05,2.0],[-.95,.95,0],26],[[0,1.25,2.2],[0,1.15,0],26],[[.95,1.5,2.4],[.95,1.3,0],28],[[2.2,1.2,-3.2],[.4,.8,0],30],[[-.95,.85,1.5],[-.95,.72,0],24]][i];cam.position.set(...C[0]);cam.lookAt(...C[1]);cam.fov=C[2];cam.updateProjectionMatrix();post.frame(S,cam,2,()=>{},{})};
+shot(0);window.ready=true;

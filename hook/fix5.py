@@ -1,0 +1,17 @@
+def R(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:70]);s=s.replace(a,b)
+p='src/v_human.js';s=open(p,encoding='utf8').read()
+R("`rgba(50,20,60,${.62+.2*f.ang})`","`rgba(50,20,60,${f.big?.34:.62+.2*f.ang})`")
+R("c.ellipse(ix-iw*.36,iy-ih*.40,R*.050,R*.060,0,0,7);c.fill();","f.big?c.ellipse(ix-iw*.60,iy-ih*.34,R*.022,R*.030,0,0,7):c.ellipse(ix-iw*.36,iy-ih*.40,R*.050,R*.060,0,0,7);c.fill();")
+R("c.ellipse(ix+iw*.40,iy+ih*.45,R*.022,R*.028,0,0,7)","c.ellipse(ix+iw*(f.big?.62:.40),iy+ih*(f.big?.60:.45),R*(f.big?.012:.022),R*(f.big?.015:.028),0,0,7)")
+open(p,'w',encoding='utf8').write(s)
+p='hook/stage1.js';s=open(p,encoding='utf8').read()
+R("MW=360,MH=440","MW=540,MH=660")
+R("mirror([1.75,.95,1.55],[-.12,1.78,.1],50,1.25)","mirror([.95,.95,2.75],[-.42,1.92,.1],50,1.2)")
+R("DAY([2.9,1.2,-.2],{r:1.6,d:[-.35,.55,.75]})","DAY([2.9,1.2,-.2],{r:1.6,k:1.7,h:1.7,d:[-.35,.55,.75]})")
+R("eyeCam(t,lerp(.50,.40,e(u0,1.1)));return{foc:lerp(.48,.38,e(u0,1.1))","eyeCam(t,lerp(.34,.215,e(u0,1.08)));return{foc:lerp(.34,.215,e(u0,1.08))")
+R("mirror([1.85,1.0,1.75],[.42,1.62,.2],52,1.5)","mirror([1.15,.90,2.60],[.30,1.62,.2],46,3.0)")
+R("lerp(lerp(.80,.66,clamp(u/1.3)),.38,z)","lerp(lerp(.80,.66,clamp(u/1.3)),.235,z)")
+R("face:{...MAD,...m,lid:Math.max","face:{...MAD,...m,glow:.35,lid:Math.max")
+open(p,'w',encoding='utf8').write(s)

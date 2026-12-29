@@ -1,0 +1,6 @@
+import p from 'puppeteer-core';import fs from 'fs';import {execSync} from 'child_process';
+const Q=process.argv[2]||1,tag=process.argv[3]||'a',masks=process.argv[4];execSync('npx esbuild src/film.js --bundle --outfile=out/thumb.bundle.js --log-level=error --loader:.json=json',{stdio:'inherit'});fs.writeFileSync('out/thumb.html','<body style="margin:0"><script src="thumb.bundle.js"></script>');
+const b=await p.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',protocolTimeout:240000,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--allow-file-access-from-files']});const g=await b.newPage();g.on('pageerror',e=>{console.log('ERR',e.message,(e.stack||'').slice(0,400));process.exit(1)});
+await g.goto('file:///'+process.cwd().replaceAll('\\','/')+'/out/thumb.html?q='+Q);await g.waitForFunction('window.thumbReady',{timeout:90000});
+for(const m of masks?['','k','d']:['']){const d=await g.evaluate(m=>{thumb(m?{mask:m}:{});return document.querySelector('canvas').toDataURL('image/png')},m);fs.writeFileSync(`thumb/${tag}${m}.png`,Buffer.from(d.split(',')[1],'base64'))}
+await b.close();console.log('ok')

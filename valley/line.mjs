@@ -1,0 +1,7 @@
+import p from 'puppeteer-core';
+const b=await p.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',userDataDir:process.cwd()+'/valley/prof1',protocolTimeout:100000,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--allow-file-access-from-files']});const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));
+await g.goto('file:///'+process.cwd().replaceAll('\\','/')+'/out/vfilm.html?q=.3');await g.waitForFunction('window.ready',{timeout:100000});
+console.log(await g.evaluate(()=>{const {S}=__v,cv=document.querySelector('canvas'),c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.canvas.width=cv.width;c.canvas.height=cv.height;
+const m=()=>{shot(535);c.drawImage(cv,0,0);const d=c.getImageData(0,Math.round(cv.height*.86),Math.round(cv.width*.09),Math.round(cv.height*.13)).data;let q=0;for(let i=0;i<d.length;i+=4)q=Math.max(q,d[i+1]-d[i+2]);return q};
+let L=[];S.traverse(o=>{if((o.isMesh||o.isSprite||o.isPoints)&&o.visible)L.push(o)});const o=['base '+m()+' n '+L.length];let A=L;const t=h=>{h.forEach(x=>x.layers.disableAll());const v=m();h.forEach(x=>x.layers.enable(0));return v};const b0=+o[0].split(' ')[1];
+while(A.length>1){const h=A.slice(0,A.length>>1);A=t(h)<b0-15?h:A.slice(A.length>>1)}const x=A[0];o.push(L.indexOf(x)+' '+x.geometry.type+' count '+x.count+' '+x.material.type+' key '+x.material.customProgramCacheKey?.()+' v '+t(A));return o.join('\n')}));await b.close();

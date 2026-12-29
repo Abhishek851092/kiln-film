@@ -1,0 +1,15 @@
+C:\Users\abhis\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\abhis\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\abhis\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+q 10.906875
+p 8.521541666666666
+q1 {'at': 1, 'len': 1.217, 'text': 'Who threw you?', 'cues': [[np.float64(0.043), 'B'], [np.float64(0.128), 'F'], [np.float64(0.313), 'X'], [np.float64(0.313), 'B'], [np.float64(0.418), 'E'], [np.float64(0.523), 'F'], [np.float64(0.754), 'X'], [np.float64(0.754), 'B'], [np.float64(0.969), 'F'], [np.float64(1.441), 'X']]}
+p1 {'at': 2, 'len': 0.787, 'text': 'A child.', 'cues': [[np.float64(0.016), 'X'], [np.float64(0.111), 'B'], [np.float64(0.248), 'D'], [np.float64(0.549), 'H'], [np.float64(0.686), 'B'], [np.float64(0.823), 'X']]}
+q2 {'at': 3, 'len': 1.377, 'text': "It's still alive.", 'cues': [[np.float64(0.04), 'B'], [np.float64(0.273), 'X'], [np.float64(0.273), 'B'], [np.float64(0.609), 'H'], [np.float64(0.689), 'X'], [np.float64(0.689), 'C'], [np.float64(1.073), 'H'], [np.float64(1.247), 'D'], [np.float64(1.63), 'G'], [np.float64(1.805), 'X']]}
+q3 {'at': 4, 'len': 1.155, 'text': 'What is its name?', 'cues': [[np.float64(0.037), 'F'], [np.float64(0.089), 'C'], [np.float64(0.205), 'B'], [np.float64(0.258), 'X'], [np.float64(0.258), 'B'], [np.float64(0.429), 'X'], [np.float64(0.429), 'B'], [np.float64(0.625), 'X'], [np.float64(0.625), 'B'], [np.float64(0.835), 'C'], [np.float64(1.297), 'A'], [np.float64(1.508), 'X']]}
+p2 {'at': 5, 'len': 1.619, 'text': "I don't know. Nobody knows.", 'cues': [[np.float64(-0.038), 'D'], [np.float64(0.056), 'X'], [np.float64(0.056), 'B'], [np.float64(0.095), 'F'], [np.float64(0.18), 'B'], [np.float64(0.257), 'X'], [np.float64(0.257), 'B'], [np.float64(0.358), 'F'], [np.float64(0.58), 'X'], [np.float64(0.634), 'B'], [np.float64(0.673), 'F'], [np.float64(0.759), 'A'], [np.float64(0.798), 'D'], [np.float64(0.885), 'B'], [np.float64(1.01), 'X'], [np.float64(1.01), 'B'], [np.float64(1.202), 'F'], [np.float64(1.625), 'B'], [np.float64(1.817), 'X']]}
+q4 {'at': 6, 'len': 0.957, 'text': 'Nobody.', 'cues': [[np.float64(0.135), 'B'], [np.float64(0.265), 'F'], [np.float64(0.551), 'A'], [np.float64(0.682), 'D'], [np.float64(0.968), 'B'], [np.float64(1.385), 'X']]}
+q5 {'at': 7, 'len': 1.129, 'text': 'Go and ask.', 'cues': [[np.float64(0.088), 'B'], [np.float64(0.18), 'F'], [np.float64(0.383), 'X'], [np.float64(0.383), 'C'], [np.float64(0.485), 'B'], [np.float64(0.579), 'X'], [np.float64(0.579), 'C'], [np.float64(1.054), 'B'], [np.float64(1.485), 'X']]}

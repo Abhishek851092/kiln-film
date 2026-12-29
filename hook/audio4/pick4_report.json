@@ -1,0 +1,90 @@
+{
+ "pg": {
+  "take": "hook_takes\\pg_0.wav",
+  "words_ok": false,
+  "fits": true,
+  "heard": "",
+  "others": [
+   [
+    "hook_takes\\pg_0.wav",
+    0.37,
+    "",
+    "words differ",
+    "fits"
+   ],
+   [
+    "hook_takes\\pg_1.wav",
+    0.74,
+    "",
+    "words differ",
+    "fits"
+   ]
+  ]
+ },
+ "r1": {
+  "take": "hook_takes\\r1_0.wav",
+  "words_ok": true,
+  "fits": true,
+  "heard": "how dare you do you know who i am",
+  "others": [
+   [
+    "hook_takes\\r1_0.wav",
+    2.93,
+    "how dare you do you know who i am",
+    "ok",
+    "fits"
+   ],
+   [
+    "hook_takes\\r1_1.wav",
+    3.14,
+    "how dare you do you know who i am",
+    "ok",
+    "fits"
+   ],
+   [
+    "hook_takes\\r1_2.wav",
+    5.35,
+    "how dare you do you know who i am",
+    "ok",
+    "too long"
+   ]
+  ]
+ },
+ "k2": {
+  "take": "hook_takes\\k2_0.wav",
+  "words_ok": true,
+  "fits": true,
+  "heard": "no you kneel",
+  "others": [
+   [
+    "hook_takes\\k2_0.wav",
+    2.1,
+    "no you kneel",
+    "ok",
+    "fits"
+   ]
+  ]
+ },
+ "q2": {
+  "take": "hook_takes\\q2_0.wav",
+  "words_ok": true,
+  "fits": true,
+  "heard": "its still alive",
+  "others": [
+   [
+    "hook_takes\\q2_0.wav",
+    2.91,
+    "its still alive",
+    "ok",
+    "fits"
+   ],
+   [
+    "hook_takes\\q2_1.wav",
+    2.6,
+    "its still alive",
+    "ok",
+    "fits"
+   ]
+  ]
+ }
+}

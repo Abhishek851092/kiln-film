@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\abhis\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\abhis\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\abhis\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+c1 {'at': 3.75, 'len': 0.947, 'text': 'Did you hear that?', 'cues': [[np.float64(-0.037), 'B'], [np.float64(0.094), 'X'], [np.float64(0.094), 'B'], [np.float64(0.135), 'F'], [np.float64(0.226), 'X'], [np.float64(0.226), 'B'], [np.float64(0.406), 'E'], [np.float64(0.463), 'X'], [np.float64(0.463), 'B'], [np.float64(0.626), 'C'], [np.float64(0.984), 'B'], [np.float64(1.147), 'X']]}
+k1 {'at': 5.55, 'len': 0.613, 'text': 'Hear what?', 'cues': [[np.float64(-0.01), 'B'], [np.float64(0.143), 'E'], [np.float64(0.191), 'X'], [np.float64(0.191), 'F'], [np.float64(0.335), 'C'], [np.float64(0.65), 'B'], [np.float64(0.794), 'X']]}
+c2 {'at': 8.95, 'len': 0.779, 'text': 'That noise!', 'cues': [[np.float64(-0.033), 'B'], [np.float64(0.023), 'C'], [np.float64(0.148), 'B'], [np.float64(0.204), 'X'], [np.float64(0.204), 'B'], [np.float64(0.392), 'E'], [np.float64(0.805), 'B'], [np.float64(0.993), 'X']]}
+k2 {'at': 13.65, 'len': 0.958, 'text': 'Stay behind me.', 'cues': [[np.float64(0.042), 'B'], [np.float64(0.159), 'C'], [np.float64(0.287), 'X'], [np.float64(0.287), 'A'], [np.float64(0.331), 'C'], [np.float64(0.428), 'B'], [np.float64(0.471), 'D'], [np.float64(0.568), 'B'], [np.float64(0.656), 'X'], [np.float64(0.656), 'A'], [np.float64(0.84), 'B'], [np.float64(1.247), 'X']]}
+c3 {'at': 15.05, 'len': 0.924, 'text': "You're behind me.", 'cues': [[np.float64(-0.015), 'B'], [np.float64(0.016), 'F'], [np.float64(0.085), 'E'], [np.float64(0.116), 'X'], [np.float64(0.116), 'A'], [np.float64(0.165), 'C'], [np.float64(0.271), 'B'], [np.float64(0.32), 'D'], [np.float64(0.427), 'B'], [np.float64(0.524), 'X'], [np.float64(0.524), 'A'], [np.float64(0.725), 'B'], [np.float64(1.169), 'X']]}
+t1 {'at': 21.0, 'len': 1.241, 'text': "What? I don't snore!", 'cues': [[np.float64(0.002), 'F'], [np.float64(0.054), 'C'], [np.float64(0.169), 'B'], [np.float64(0.222), 'X'], [np.float64(0.263), 'D'], [np.float64(0.373), 'X'], [np.float64(0.373), 'B'], [np.float64(0.415), 'F'], [np.float64(0.508), 'B'], [np.float64(0.592), 'X'], [np.float64(0.592), 'B'], [np.float64(0.925), 'E'], [np.float64(1.458), 'X']]}
+t2 {'at': 25.3, 'len': 1.386, 'text': "That wasn't me.", 'cues': [[np.float64(0.066), 'B'], [np.float64(0.138), 'C'], [np.float64(0.296), 'B'], [np.float64(0.368), 'X'], [np.float64(0.368), 'F'], [np.float64(0.429), 'C'], [np.float64(0.563), 'B'], [np.float64(0.624), 'C'], [np.float64(0.685), 'B'], [np.float64(0.807), 'X'], [np.float64(0.807), 'A'], [np.float64(1.056), 'B'], [np.float64(1.604), 'X']]}
+c1 voice ends 0.76 mouth was 1.147 now 0.76
+k1 voice ends 0.56 mouth was 0.794 now 0.56
+c2 voice ends 0.69 mouth was 0.993 now 0.69
+k2 voice ends 0.89 mouth was 1.247 now 0.89
+c3 voice ends 0.76 mouth was 1.169 now 0.76
+t1 voice ends 1.16 mouth was 1.458 now 1.16
+t2 voice ends 1.31 mouth was 1.604 now 1.31

@@ -1,0 +1,25 @@
+exec(open('fix2.py',encoding='utf8').read().split("# hands on knees")[0])
+sub('wake',("aL:[lerp(.3,1.35,k),lerp(.3,1.35,k),0,lerp(.7,.25,k)],aR:[lerp(.3,1.35,k),lerp(.3,1.35,k),0,lerp(.7,.25,k)]","aL:[.25,lerp(.3,1.95,k),0,lerp(.7,.25,k)],aR:[.25,lerp(.3,1.95,k),0,lerp(.7,.25,k)]"))
+sub('queenwrath',("aL:[lerp(.4,2.3,k),1.25,0,.25],aR:[lerp(.4,2.3,k),1.25,0,.25]","aL:[.2,lerp(.4,2.35,k),0,.22],aR:[.2,lerp(.4,2.35,k),0,.22]"))
+def stand(t):
+    a=t.index("aR:[tr(t,[174.2");b=t.index("],hR:[.95",a);e=t[a:b]
+    return t[:a]+"aR:[.25,tr(t,[174.2,.25],[174.8,2.25,'b'],[176.0,2.3],[176.4,.9]),0,tr(t,[174.2,.6],[174.8,.4,'b'])"+t[b:]
+shot('stand',stand)
+sub('tamans',("hd:[.12,.10,","hd:[-.14,.06,"),("hr:[.10,0,0],ch:[.14,0,0]","hr:[.03,0,0],ch:[.05,0,0]"),("[.92,-58.52,.75],.08),[.90,-58.56,.75],28","[.92,-58.62,.75],.08),[.90,-58.66,.75],29"))
+sub('promise',("yaw:-PI/2+.10,hr:[.16,0,0],ch:[.16,0,0],hd:[.16,0,0]","yaw:-PI/2+.55,hr:[.03,0,0],ch:[.06,-.1,0],hd:[-.02,-.12,.05]"))
+for n in('marchwide','marchlow','cinder'): sub(n,("moon.st.visible=false;","moon.st.visible=false;moon.position.y=-119;"))
+sub('trade',("[2.42+.12*Math.sin(u*9),.92,2.35]","[2.42+.12*Math.sin(u*9),.92,-2.35]"),("-.55-.3*a","-.10-.3*a+.5"),(".55-.3*b","-.40-.3*b"))
+sub('beam',("pl2.intensity=8*k","pl2.intensity=2.6*k"),("2.8*k,2.8*k,'#ff5a20',.8","2.2*k,2.2*k,'#ff5a20',.42"),(".9*k,.9*k,'#fff0d0',2.2",".6*k,.6*k,'#fff0d0',1.4"),("s,k,.030,","s,k,.020,"))
+R("H.apply(G,t,o)};X.aim","H.apply(G,t,o);H.root.updateMatrixWorld(true);window.DBG=[obj.localToWorld(tipL.clone()).distanceTo(target),off.toArray(),H.S.arm[1].sh?.toArray?.()]};X.aim")
+open(p,'w',encoding='utf8').write(s)
+p='src/film.js';s=open(p,encoding='utf8').read()
+R("aL:[2.6,.35,0,.3],aR:[2.5,.35,0,.35]","aL:[.15,2.30,0,.25],aR:[.15,2.35,0,.3]");R("aL:[1.7,.9,0,.6],aR:[1.8,.9,0,.6]","aL:[.3,1.55,0,.7],aR:[.3,1.6,0,.7]")
+R("moon.st.visible=true;","moon.st.visible=true;moon.position.y=0;")
+R("lerp(-.55,.45,k),0],ch:[.08,lerp(-.5,.35,k),0]","lerp(-.55,.22,k),0],ch:[.08,lerp(-.5,.15,k),0]")
+R("c1=[f.x+.27+.06*(.70-u),f.y-.055,f.z+.075]","ar=K.S.arm[1],dr=K.root.localToWorld(ar.wr.clone()).sub(K.root.localToWorld(ar.el.clone())).normalize(),D=.25+.05*(.70-u),c1=[f.x+dr.x*D+.02,f.y+dr.y*D-.045,f.z+dr.z*D+.045]")
+R("[lerp(hd.x,f.x-.12,q),lerp(hd.y,f.y+.055,q),lerp(hd.z,f.z+.01,q)]","[lerp(hd.x,f.x-.10*dr.x,q),lerp(hd.y,f.y+.05,q),lerp(hd.z,f.z-.10*dr.z,q)]")
+open(p,'w',encoding='utf8').write(s)
+p='stills.mjs';s=open(p,encoding='utf8').read()
+if 'DBG' not in s:
+    R("console.log(i,Date.now()-t,'ms')","console.log(i,Date.now()-t,'ms');const q=await g.evaluate(()=>{const d=window.DBG;window.DBG=0;return d||0});if(q)console.log('DBG',i,JSON.stringify(q))")
+    open(p,'w',encoding='utf8').write(s)

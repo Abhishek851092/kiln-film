@@ -1,0 +1,1 @@
+cd /c/Users/abhis/Videos/Captures/kiln_film; n=$1; timeout 100 node vst.mjs kitchen $n $2 ${3:-.5} 0 2>&1 | cut -c1-500 | tail -20; i=0; mkdir -p kit/t; for f in $(echo $2 | tr , ' '); do cp valley/stills/${n}_$f.jpg kit/t/${n}_$(printf %02d $i).jpg; i=$((i+1)); done; ffmpeg -v error -y -i kit/t/${n}_%02d.jpg -frames:v 1 -vf "scale=900:-1,tile=2x$(((i+1)/2))" -q:v 3 kit/${n}.jpg

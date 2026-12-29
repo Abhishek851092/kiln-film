@@ -1,0 +1,46 @@
+LUFS -15.2 LRA 9.5 true peak -1.4 clipped samples 0 length 98.667
+quiet: freeze 11.27 11.7 -100.0 dB | 1 s before: -17.7
+quiet: after freeze 11.75 14.1 -29.7 dB | 1 s before: -17.2
+quiet: before punch 39.43 39.635 -43.7 dB | 1 s before: -13.1
+quiet: laugh stop 66.25 67.5 -39.6 dB | 1 s before: -14.7
+quiet: flames out 71.75 72.9 -32.2 dB | 1 s before: -17.5
+quiet: before title 93.95 94.18 -100.0 dB | 1 s before: -17.5
+mono: whole film loses 1.2 dB; worst second (np.float64(3.4), 84)
+hit stomp1 0.34 off by -0.2 frames, jump 11 dB | phone jump 14 dB, level -21.6
+hit stomp2 0.7 off by -0.4 frames, jump 12 dB | phone jump 12 dB, level -18.1
+hit splat 5.56 off by 0.1 frames, jump 21 dB | phone jump 22 dB, level -20.7
+hit cut sound ends 11.255 picture 11.25 frames 0.1
+hit step1 17.224 off by -0.2 frames, jump 11 dB | phone jump 12 dB, level -23.1
+hit step2 17.665 off by -0.8 frames, jump 15 dB | phone jump 16 dB, level -18.9
+hit step3 18.106 off by -1.0 frames, jump 18 dB | phone jump 20 dB, level -23.0
+hit step4 18.546 off by -0.5 frames, jump 13 dB | phone jump 11 dB, level -19.2
+hit step5 18.987 off by 0.1 frames, jump 21 dB | phone jump 20 dB, level -30.4
+hit step6 19.428 off by 0.1 frames, jump 23 dB | phone jump 20 dB, level -26.5
+hit crack1 22.883 off by 0.1 frames, jump 20 dB | phone jump 19 dB, level -23.4
+hit crack2 23.373 off by 0.2 frames, jump 9 dB | phone jump 8 dB, level -25.7
+hit lash 24.733 off by 1.6 frames, jump 11 dB | phone jump 14 dB, level -20.7
+hit launch 38.827 off by 0.1 frames, jump 14 dB | phone jump 14 dB, level -21.3
+hit punch 39.64 off by 0.1 frames, jump 21 dB | phone jump 20 dB, level -17.3
+hit boom 40.2 off by 0.4 frames, jump 21 dB | phone jump 18 dB, level -20.0
+hit peak 48.46 off by -3.3 frames, jump 15 dB | phone jump 15 dB, level -20.6
+hit roof 51.3 off by 0.1 frames, jump 22 dB | phone jump 19 dB, level -18.1
+hit shoes 87.417 off by 1.3 frames, jump 7 dB | phone jump 8 dB, level -18.7
+hit tap 92.027 off by -0.0 frames, jump 10 dB | phone jump 10 dB, level -22.9
+hit title 94.197 off by -0.2 frames, jump 80 dB | phone jump 78 dB, level -20.3
+hit titlecrack 94.667 off by 1.2 frames, jump 15 dB | phone jump 13 dB, level -24.7
+full q1 OK  'who threw you'
+full p1 OK  'a child'
+full q2 OK  "it's still alive"
+full q3 OK  'what is its name'
+full p2 OK  "i don't know nobody knows"
+full q4 DIFF 'shhh nobody'
+full q5 OK  'go and ask'
+whole film: young who threw you a child oh it's still alive what is its name I don't know[5] nobody knows nobody go and ask[79]
+the name of the boy heard: False | "nobody" count 2
+phone q1 OK  'who threw you'
+phone p1 OK  'a child'
+phone q2 OK  "it's still alive"
+phone q3 OK  'what is its name'
+phone p2 OK  "i don't know nobody knows"
+phone q4 DIFF 'shhh nobody'
+phone q5 OK  'go and ask'

@@ -1,0 +1,22 @@
+{
+ "pg": {
+  "take": "hook_takes\\pg_0.wav",
+  "at": 5.56,
+  "len": 0.42
+ },
+ "r1": {
+  "take": "hook_takes\\r1_0.wav",
+  "at": 26.883,
+  "len": 2.95
+ },
+ "k2": {
+  "take": "hook_takes\\k2_0.wav",
+  "at": 36.233,
+  "len": 2.15
+ },
+ "q2": {
+  "take": "hook_takes\\q2_0.wav",
+  "at": 73.311,
+  "len": 2.989
+ }
+}
